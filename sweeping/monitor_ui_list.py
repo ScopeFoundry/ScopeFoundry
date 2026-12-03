@@ -1,5 +1,4 @@
 from typing import List
-import matplotlib.pyplot as plt
 import numpy as np
 
 from qtpy.QtWidgets import (
@@ -114,6 +113,15 @@ class MonitorListItem(QWidget):
 
     def show_plot(self):
         """Show a plot of the monitor data with event pairs indicated."""
+        try:
+            import matplotlib.pyplot as plt
+        except ImportError:
+            print(
+                "matplotlib not installed, cannot show plot "
+                "(pip install matplotlib, or pip install ScopeFoundry[all])"
+            )
+            return
+
         if not self.monitor.values:
             print(f"No data available for monitor '{self.monitor.name}'")
             return

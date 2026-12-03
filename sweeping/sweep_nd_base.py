@@ -6,7 +6,6 @@ from copy import copy
 from typing import Dict, Sequence, Tuple, Union, List, TypedDict, Generator, Callable
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pyqtgraph as pg
 from qtpy import QtWidgets
@@ -1590,6 +1589,15 @@ class SweepNDBase(Measurement):
         Args:
             filename (str, dataset_nameal): Path to save the PNG file.
         """
+        try:
+            import matplotlib.pyplot as plt
+        except ImportError:
+            print(
+                self.name,
+                "save_png: matplotlib not installed, skipping PNG save "
+                "(pip install matplotlib, or pip install ScopeFoundry[all])",
+            )
+            return
 
         img, size, i_min, i_max = self._get_plot_data()
         if img is None:
